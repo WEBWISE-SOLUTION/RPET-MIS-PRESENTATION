@@ -7,7 +7,8 @@ import {
   Factory, Database, FileSpreadsheet, TrendingDown, AlertTriangle,
   Settings, Activity, DollarSign, Layers, ArrowRight, CheckCircle2,
   BarChart3, PieChart as PieChartIcon, LineChart as LineChartIcon,
-  Cpu, HardHat, Truck, Zap, Droplets, Receipt
+  Cpu, HardHat, Truck, Zap, Droplets, Receipt, TrendingUp, Calculator, AlertCircle, Clock,
+  Droplet, Tag, Wind, ArrowDown, Gauge, Sparkles, Thermometer, Eye, Smartphone, Package
 } from 'lucide-react';
 
 // --- Reusable Layout Components ---
@@ -132,55 +133,204 @@ const Slide2 = () => (
 );
 
 const Slide3 = () => {
-  const data = [
-    { name: 'Mon', inward: 4000, output: 2400 },
-    { name: 'Tue', inward: 3000, output: 1398 },
-    { name: 'Wed', inward: 2000, output: 9800 },
-    { name: 'Thu', inward: 2780, output: 3908 },
-    { name: 'Fri', inward: 1890, output: 4800 },
-    { name: 'Sat', inward: 2390, output: 3800 },
-    { name: 'Sun', inward: 3490, output: 4300 },
+  return (
+    <div className="h-full w-full flex flex-col p-12 md:p-20 bg-slate-50/50 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto w-full h-full flex flex-col justify-center">
+        {/* Header */}
+        <div className="mb-12">
+          <p className="text-sm font-semibold tracking-widest text-teal-600 uppercase mb-2">
+            Understanding Needs
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
+            What Owners Actually Want
+          </h2>
+        </div>
+
+        {/* Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* Left Side */}
+          <div className="flex flex-col gap-6">
+            <p className="text-xl text-slate-600 mb-2">
+              Plant owners want to know <span className="font-bold text-slate-800">3 things instantly</span>
+            </p>
+
+            {/* Card 1 */}
+            <div className="bg-white border border-teal-200 rounded-2xl p-4 flex items-center gap-6 shadow-sm">
+              <div className="bg-teal-700 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+                1
+              </div>
+              <div className="flex items-center gap-3 text-slate-700 font-medium text-lg">
+                <BarChart3 className="w-6 h-6 text-teal-600" />
+                How much production happened today?
+              </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-white border border-amber-200 rounded-2xl p-4 flex items-center gap-6 shadow-sm">
+              <div className="bg-amber-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+                2
+              </div>
+              <div className="flex items-center gap-3 text-slate-700 font-medium text-lg">
+                <TrendingUp className="w-6 h-6 text-amber-500" />
+                What is the yield from bottles → flakes/chips?
+              </div>
+            </div>
+
+            {/* Card 3 */}
+            <div className="bg-white border border-blue-200 rounded-2xl p-4 flex items-center gap-6 shadow-sm">
+              <div className="bg-blue-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold shrink-0">
+                3
+              </div>
+              <div className="flex items-center gap-3 text-slate-700 font-medium text-lg">
+                <Calculator className="w-6 h-6 text-blue-500" />
+                What is cost per kg production?
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side */}
+          <div className="bg-slate-800 rounded-3xl p-12 relative overflow-hidden flex flex-col items-center justify-center text-center shadow-xl h-full min-h-[400px]">
+            {/* Decorative circles */}
+            <div className="absolute top-8 left-8 w-24 h-24 rounded-full border border-slate-700/50" />
+            <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full border border-slate-700/50" />
+            
+            <div className="bg-amber-500/10 w-20 h-20 rounded-full flex items-center justify-center mb-8 relative z-10">
+              <AlertCircle className="w-10 h-10 text-amber-500" />
+            </div>
+
+            <p className="text-slate-300 text-xl mb-6 relative z-10">
+              But today this information comes
+            </p>
+
+            <div className="flex items-center justify-center gap-4 text-amber-500 font-bold text-6xl mb-6 relative z-10">
+              <Clock className="w-12 h-12" />
+              2-3 days
+            </div>
+
+            <p className="text-slate-400 text-xl mb-16 relative z-10">
+              later in Excel
+            </p>
+
+            {/* Progress Bar Area */}
+            <div className="w-full max-w-sm relative z-10 flex flex-col items-center">
+              <div className="flex items-center gap-3 w-full mb-3">
+                <div className="w-4 h-4 rounded-full bg-teal-500 shrink-0" />
+                <div className="flex-1 h-1.5 bg-slate-700 rounded-full overflow-hidden flex">
+                  <div className="w-1/3 h-full bg-amber-500" />
+                </div>
+                <div className="w-4 h-4 rounded-full bg-slate-600 shrink-0" />
+              </div>
+              <p className="text-slate-500 text-sm">Data arrives too late</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const SlideYieldLoss = () => {
+  const barData = [
+    { name: 'Washing', value: 8, fill: '#0f766e' },
+    { name: 'Labels', value: 5, fill: '#f59e0b' },
+    { name: 'Dust', value: 4, fill: '#3b82f6' },
+    { name: 'Process', value: 5, fill: '#ef4444' },
   ];
 
   return (
-    <SlideLayout title="Why Production Data Consolidation Matters">
-      <SplitLayout
-        left={
-          <InsightList items={[
-            { icon: <Truck />, text: "Track Raw Material (RM) inward to ensure consistent supply chain flow." },
-            { icon: <Factory />, text: "Monitor production output across different machine lines in real-time." },
-            { icon: <Activity />, text: "Calculate precise yield percentages and identify process losses immediately." },
-            { icon: <DollarSign />, text: "Determine accurate cost per kg to protect profit margins." }
-          ]} />
-        }
-        right={
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 h-full flex flex-col">
-            <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">RM Inward vs Output (kg)</h3>
-            <div className="flex-1 min-h-0">
+    <SlideLayout title="Yield Loss Analysis" subtitle="Identify where material loss happens">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-full min-h-0">
+        {/* Left Side - Track List */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col h-full">
+          <h3 className="text-base font-bold text-slate-900 mb-4">Track:</h3>
+          
+          <div className="flex flex-col gap-3 flex-1 overflow-y-auto pr-2">
+            <div className="flex items-center justify-between bg-slate-50 rounded-xl p-3">
+              <div className="flex items-center gap-3 text-slate-700">
+                <Droplet className="w-4 h-4 text-slate-400" />
+                <span className="font-medium text-sm">Washing loss</span>
+              </div>
+              <span className="font-bold text-amber-600 text-sm">8%</span>
+            </div>
+
+            <div className="flex items-center justify-between bg-slate-50 rounded-xl p-3">
+              <div className="flex items-center gap-3 text-slate-700">
+                <Tag className="w-4 h-4 text-slate-400" />
+                <span className="font-medium text-sm">Label removal loss</span>
+              </div>
+              <span className="font-bold text-amber-600 text-sm">5%</span>
+            </div>
+
+            <div className="flex items-center justify-between bg-slate-50 rounded-xl p-3">
+              <div className="flex items-center gap-3 text-slate-700">
+                <Wind className="w-4 h-4 text-slate-400" />
+                <span className="font-medium text-sm">Dust / contamination loss</span>
+              </div>
+              <span className="font-bold text-amber-600 text-sm">4%</span>
+            </div>
+
+            <div className="flex items-center justify-between bg-slate-50 rounded-xl p-3">
+              <div className="flex items-center gap-3 text-slate-700">
+                <Settings className="w-4 h-4 text-slate-400" />
+                <span className="font-medium text-sm">Process loss</span>
+              </div>
+              <span className="font-bold text-amber-600 text-sm">5%</span>
+            </div>
+          </div>
+
+          <div className="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between shrink-0">
+            <span className="text-base font-medium text-slate-600">Total Loss</span>
+            <span className="text-2xl font-bold text-red-500">22%</span>
+          </div>
+        </div>
+
+        {/* Right Side - Charts & Metrics */}
+        <div className="flex flex-col gap-6 h-full min-h-0">
+          {/* Top Chart */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 min-h-0 flex flex-col">
+            <h3 className="text-base font-bold text-slate-900 mb-4">Loss Breakdown</h3>
+            <div className="flex-1 w-full min-h-0">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="colorInward" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#94a3b8" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#94a3b8" stopOpacity={0}/>
-                    </linearGradient>
-                    <linearGradient id="colorOutput" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
-                  <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
-                  <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
-                  <Area type="monotone" dataKey="inward" stroke="#94a3b8" fillOpacity={1} fill="url(#colorInward)" name="RM Inward" />
-                  <Area type="monotone" dataKey="output" stroke="#10b981" fillOpacity={1} fill="url(#colorOutput)" name="Production Output" />
-                </AreaChart>
+                <BarChart data={barData} layout="vertical" margin={{ top: 0, right: 20, left: -20, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" />
+                  <XAxis type="number" domain={[0, 10]} tick={{fill: '#94a3b8', fontSize: 11}} axisLine={false} tickLine={false} />
+                  <YAxis dataKey="name" type="category" tick={{fill: '#64748b', fontSize: 11}} axisLine={false} tickLine={false} width={80} />
+                  <Tooltip cursor={{fill: 'transparent'}} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', fontSize: '12px' }} />
+                  <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={20}>
+                    {barData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.fill} />
+                    ))}
+                  </Bar>
+                </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
-        }
-      />
+
+          {/* Bottom Metric */}
+          <div className="bg-slate-900 rounded-2xl p-6 shadow-lg text-white shrink-0">
+            <h3 className="text-base font-bold text-slate-200 mb-4">System shows:</h3>
+            
+            <div className="flex items-center justify-around mb-4">
+              <div className="text-center">
+                <p className="text-xs text-slate-400 mb-1">Actual Yield</p>
+                <p className="text-3xl font-bold text-amber-400">78%</p>
+              </div>
+              
+              <div className="text-slate-500 font-medium text-lg">VS</div>
+              
+              <div className="text-center">
+                <p className="text-xs text-slate-400 mb-1">Standard Yield</p>
+                <p className="text-3xl font-bold text-teal-400">85%</p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-2 text-red-400 text-xs font-medium">
+              <ArrowDown className="w-3 h-3" />
+              7% improvement opportunity
+            </div>
+          </div>
+        </div>
+      </div>
     </SlideLayout>
   );
 };
@@ -404,6 +554,133 @@ const Slide8 = () => {
   );
 };
 
+const SlidePowerConsumption = () => {
+  const lineData = [
+    { name: 'Mon', value: 1.9 },
+    { name: 'Tue', value: 1.85 },
+    { name: 'Wed', value: 1.92 },
+    { name: 'Thu', value: 1.78 },
+    { name: 'Fri', value: 1.82 },
+    { name: 'Sat', value: 2.1 },
+    { name: 'Sun', value: 2.2 },
+  ];
+
+  return (
+    <SlideLayout title="Power Consumption Monitoring">
+      <div className="flex flex-col h-full min-h-0 gap-6">
+        {/* Top Banner */}
+        <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shrink-0">
+          <p className="text-amber-900 font-medium text-lg">
+            Power is <span className="font-bold">30-40%</span> of plant cost
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1 min-h-0">
+          {/* Left Side */}
+          <div className="flex flex-col gap-6 min-h-0">
+            {/* System Tracks */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 flex flex-col min-h-0">
+              <h3 className="text-base font-bold text-slate-900 mb-4">System tracks:</h3>
+              
+              <div className="flex flex-col gap-3 flex-1 overflow-y-auto pr-2">
+                <div className="flex items-center gap-4 bg-slate-50 border border-slate-100 rounded-xl p-4">
+                  <div className="bg-amber-100 p-2 rounded-lg text-amber-600 shrink-0">
+                    <Gauge className="w-5 h-5" />
+                  </div>
+                  <span className="font-medium text-slate-700">Electricity meter reading</span>
+                </div>
+
+                <div className="flex items-center gap-4 bg-slate-50 border border-slate-100 rounded-xl p-4">
+                  <div className="bg-amber-100 p-2 rounded-lg text-amber-600 shrink-0">
+                    <Factory className="w-5 h-5" />
+                  </div>
+                  <span className="font-medium text-slate-700">Machine-wise power</span>
+                </div>
+
+                <div className="flex items-center gap-4 bg-slate-50 border border-slate-100 rounded-xl p-4">
+                  <div className="bg-amber-100 p-2 rounded-lg text-amber-600 shrink-0">
+                    <Calculator className="w-5 h-5" />
+                  </div>
+                  <span className="font-medium text-slate-700">Power per kg production</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Example Box */}
+            <div className="bg-slate-900 rounded-2xl p-6 shadow-lg text-white shrink-0">
+              <h3 className="text-sm font-bold text-slate-200 mb-4">Example:</h3>
+              
+              <div className="space-y-3">
+                <div className="flex justify-between items-center bg-slate-800/50 rounded-lg p-3">
+                  <span className="text-slate-300">Production</span>
+                  <span className="font-bold">10,000 kg</span>
+                </div>
+                <div className="flex justify-between items-center bg-slate-800/50 rounded-lg p-3">
+                  <span className="text-slate-300">Power</span>
+                  <span className="font-bold">18,000 units</span>
+                </div>
+                <div className="h-px w-full bg-slate-700 my-2"></div>
+                <div className="flex justify-between items-center p-2">
+                  <span className="text-slate-300">Power per kg</span>
+                  <span className="font-bold text-amber-400 text-xl">1.8 units</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side - Chart */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col min-h-0">
+            <div className="flex justify-between items-center mb-6 shrink-0">
+              <h3 className="text-base font-bold text-slate-900">Power per kg Trend</h3>
+              <div className="flex items-center gap-1 text-emerald-600 text-sm font-medium">
+                <TrendingDown className="w-4 h-4" />
+                5% improvement
+              </div>
+            </div>
+            
+            <div className="flex-1 w-full min-h-0 relative">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={lineData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} dy={10} />
+                  <YAxis domain={[1.5, 2.5]} ticks={[1.5, 1.75, 2, 2.25, 2.5]} axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
+                  <Tooltip 
+                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                    formatter={(value: number) => [`${value} units/kg`, 'Power']}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="value" 
+                    stroke="#f59e0b" 
+                    strokeWidth={3}
+                    dot={{ r: 6, fill: '#f59e0b', strokeWidth: 0 }}
+                    activeDot={{ r: 8, strokeWidth: 0 }}
+                  />
+                  {/* Target Line */}
+                  <Line 
+                    type="monotone" 
+                    dataKey={() => 1.8} 
+                    stroke="#10b981" 
+                    strokeWidth={2} 
+                    strokeDasharray="5 5" 
+                    dot={false}
+                    activeDot={false}
+                    isAnimationActive={false}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+            
+            <div className="text-center mt-4 text-sm text-slate-500 shrink-0">
+              Target: 1.8 units/kg (shown as dashed line)
+            </div>
+          </div>
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};
+
 const Slide9 = () => (
   <SlideLayout title="Contribution Margin Tracking">
     <div className="flex flex-col lg:flex-row gap-8 h-full items-center">
@@ -472,6 +749,109 @@ const Slide9 = () => (
     </div>
   </SlideLayout>
 );
+
+const SlideChemicalConsumption = () => {
+  const barData = [
+    { name: 'Caustic Soda', value: 12 },
+    { name: 'Detergent', value: 8 },
+    { name: 'Hot Wash', value: 15 },
+    { name: 'Additives', value: 5 },
+  ];
+
+  return (
+    <SlideLayout title="Chemical Consumption" subtitle="Track chemicals used in washing process">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-full min-h-0">
+        {/* Left Side */}
+        <div className="flex flex-col gap-6 min-h-0">
+          {/* Examples List */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex-1 flex flex-col min-h-0">
+            <h3 className="text-base font-bold text-slate-900 mb-4">Examples:</h3>
+            
+            <div className="flex flex-col gap-3 flex-1 overflow-y-auto pr-2">
+              <div className="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-xl p-4">
+                <div className="flex items-center gap-4">
+                  <div className="bg-blue-100 p-2 rounded-lg text-blue-600 shrink-0">
+                    <Droplet className="w-5 h-5" />
+                  </div>
+                  <span className="font-medium text-slate-700">Caustic soda</span>
+                </div>
+                <span className="font-bold text-blue-600">12 kg/ton</span>
+              </div>
+
+              <div className="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-xl p-4">
+                <div className="flex items-center gap-4">
+                  <div className="bg-blue-100 p-2 rounded-lg text-blue-600 shrink-0">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <span className="font-medium text-slate-700">Detergent</span>
+                </div>
+                <span className="font-bold text-blue-600">8 kg/ton</span>
+              </div>
+
+              <div className="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-xl p-4">
+                <div className="flex items-center gap-4">
+                  <div className="bg-blue-100 p-2 rounded-lg text-blue-600 shrink-0">
+                    <Thermometer className="w-5 h-5" />
+                  </div>
+                  <span className="font-medium text-slate-700">Hot wash chemicals</span>
+                </div>
+                <span className="font-bold text-blue-600">15 kg/ton</span>
+              </div>
+            </div>
+          </div>
+
+          {/* System Calculates Box */}
+          <div className="bg-blue-600 rounded-2xl p-6 shadow-lg text-white shrink-0">
+            <div className="flex items-center gap-2 mb-4">
+              <Calculator className="w-5 h-5 text-blue-200" />
+              <h3 className="text-sm font-bold text-white">System calculates:</h3>
+            </div>
+            
+            <div className="bg-blue-500/50 rounded-xl p-4">
+              <p className="text-blue-100 text-sm mb-2">Chemical consumption per ton production</p>
+              <div className="flex items-baseline gap-2">
+                <span className="text-4xl font-bold text-white">35</span>
+                <span className="text-blue-200 font-medium">kg/ton</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side - Chart */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col min-h-0">
+          <h3 className="text-base font-bold text-slate-900 mb-6 shrink-0">Chemical Usage Breakdown</h3>
+          
+          <div className="flex-1 w-full min-h-0 relative mb-6">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} dy={10} />
+                <YAxis 
+                  domain={[0, 16]} 
+                  ticks={[0, 4, 8, 12, 16]} 
+                  axisLine={false} 
+                  tickLine={false} 
+                  tick={{fill: '#94a3b8', fontSize: 12}} 
+                  label={{ value: 'kg/ton', angle: -90, position: 'insideLeft', fill: '#94a3b8', fontSize: 12, dy: 20 }}
+                />
+                <Tooltip 
+                  cursor={{fill: '#f1f5f9'}}
+                  contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  formatter={(value: number) => [`${value} kg/ton`, 'Usage']}
+                />
+                <Bar dataKey="value" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={60} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          
+          <div className="bg-slate-50 rounded-xl p-4 text-sm text-slate-600 shrink-0 border border-slate-100">
+            <span className="font-bold text-slate-800">Insight:</span> Hot wash chemicals account for 43% of total chemical cost. Optimizing temperature can reduce consumption.
+          </div>
+        </div>
+      </div>
+    </SlideLayout>
+  );
+};
 
 const Slide10 = () => {
   const data = [
@@ -609,6 +989,187 @@ const Slide13 = () => (
   </SlideLayout>
 );
 
+const SlideOwnerDashboard = () => {
+  const barData = [
+    { name: 'Mon', value: 8500 },
+    { name: 'Tue', value: 9200 },
+    { name: 'Wed', value: 8800 },
+    { name: 'Thu', value: 10450 },
+    { name: 'Fri', value: 9800 },
+    { name: 'Sat', value: 7200 },
+    { name: 'Sun', value: 5400 },
+  ];
+
+  const lineData = [
+    { name: 'Week 1', value: 73 },
+    { name: 'Week 2', value: 75 },
+    { name: 'Week 3', value: 81 },
+    { name: 'Week 4', value: 78 },
+  ];
+
+  return (
+    <div className="h-full w-full flex flex-col p-12 md:p-20 bg-slate-50/50 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto w-full h-full flex flex-col justify-center">
+        {/* Header */}
+        <div className="mb-10">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-2">
+            Owner Dashboard
+          </h2>
+          <p className="text-xl text-slate-500">
+            Owner gets <span className="text-teal-600 font-semibold">single view of entire plant</span>
+          </p>
+        </div>
+
+        {/* Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full min-h-[400px]">
+          {/* Left Side - Track List */}
+          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col h-full">
+            <div className="flex items-center gap-2 mb-6">
+              <Eye className="w-5 h-5 text-teal-600" />
+              <h3 className="text-base font-bold text-slate-900">Dashboard shows:</h3>
+            </div>
+            
+            <div className="flex flex-col gap-3 flex-1 overflow-y-auto pr-2">
+              {[
+                "Today Production",
+                "Bottle Stock",
+                "Yield %",
+                "Power per kg",
+                "Inventory value",
+                "Dispatch"
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3 shadow-sm">
+                  <div className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
+                  <span className="font-medium text-slate-700 text-sm">{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 pt-4 border-t border-slate-200 flex items-center gap-3 shrink-0">
+              <Smartphone className="w-5 h-5 text-slate-400" />
+              <span className="text-sm font-medium text-slate-600">
+                Accessible on <span className="text-teal-600 font-bold">mobile</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Right Side - Dashboard UI */}
+          <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xl flex flex-col h-full min-h-0">
+            {/* Dashboard Header */}
+            <div className="flex justify-between items-center mb-6 shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="bg-teal-700 p-2 rounded-lg text-white">
+                  <BarChart3 className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Plant Dashboard</h3>
+                  <p className="text-xs text-slate-500">Live Overview • Updated 2 min ago</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 text-sm font-medium text-teal-600">
+                <div className="w-2 h-2 rounded-full bg-teal-500" />
+                Online
+              </div>
+            </div>
+
+            {/* Metrics Grid */}
+            <div className="grid grid-cols-4 gap-4 mb-6 shrink-0">
+              {/* Metric 1 */}
+              <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col">
+                <div className="flex justify-between items-start mb-2">
+                  <div className="bg-teal-50 p-1.5 rounded text-teal-600">
+                    <Factory className="w-4 h-4" />
+                  </div>
+                  <div className="flex items-center gap-1 text-xs font-bold text-emerald-500">
+                    <TrendingUp className="w-3 h-3" /> +8.2%
+                  </div>
+                </div>
+                <p className="text-xs text-slate-500 mb-1">Production Today</p>
+                <p className="text-lg font-bold text-slate-900">10,450 kg</p>
+              </div>
+
+              {/* Metric 2 */}
+              <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col">
+                <div className="flex justify-between items-start mb-2">
+                  <div className="bg-teal-50 p-1.5 rounded text-teal-600">
+                    <Activity className="w-4 h-4" />
+                  </div>
+                  <div className="flex items-center gap-1 text-xs font-bold text-emerald-500">
+                    <TrendingUp className="w-3 h-3" /> +2.3%
+                  </div>
+                </div>
+                <p className="text-xs text-slate-500 mb-1">Yield Rate</p>
+                <p className="text-lg font-bold text-slate-900">78%</p>
+              </div>
+
+              {/* Metric 3 */}
+              <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col">
+                <div className="flex justify-between items-start mb-2">
+                  <div className="bg-teal-50 p-1.5 rounded text-teal-600">
+                    <Zap className="w-4 h-4" />
+                  </div>
+                  <div className="flex items-center gap-1 text-xs font-bold text-rose-500">
+                    <TrendingDown className="w-3 h-3" /> -5.1%
+                  </div>
+                </div>
+                <p className="text-xs text-slate-500 mb-1">Power/kg</p>
+                <p className="text-lg font-bold text-slate-900">1 units</p>
+              </div>
+
+              {/* Metric 4 */}
+              <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col">
+                <div className="flex justify-between items-start mb-2">
+                  <div className="bg-teal-50 p-1.5 rounded text-teal-600">
+                    <Package className="w-4 h-4" />
+                  </div>
+                </div>
+                <p className="text-xs text-slate-500 mb-1">Inventory</p>
+                <p className="text-lg font-bold text-slate-900">45,200 kg</p>
+              </div>
+            </div>
+
+            {/* Charts Grid */}
+            <div className="grid grid-cols-2 gap-4 flex-1 min-h-0">
+              {/* Left Chart */}
+              <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col min-h-0">
+                <h4 className="text-xs font-bold text-slate-700 mb-2 shrink-0">Weekly Production</h4>
+                <div className="flex-1 w-full min-h-0">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={barData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} dy={5} />
+                      <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} />
+                      <Tooltip cursor={{fill: '#f1f5f9'}} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', fontSize: '12px' }} />
+                      <Bar dataKey="value" fill="#0f766e" radius={[2, 2, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              {/* Right Chart */}
+              <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col min-h-0">
+                <h4 className="text-xs font-bold text-slate-700 mb-2 shrink-0">Yield vs Target</h4>
+                <div className="flex-1 w-full min-h-0">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={lineData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} dy={5} />
+                      <YAxis domain={[70, 85]} ticks={[70, 74, 78, 85]} axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} />
+                      <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', fontSize: '12px' }} />
+                      <Line type="monotone" dataKey="value" stroke="#0f766e" strokeWidth={2} dot={{ r: 4, fill: '#0f766e', strokeWidth: 0 }} />
+                      <Line type="monotone" dataKey={() => 80} stroke="#f59e0b" strokeWidth={1.5} strokeDasharray="4 4" dot={false} isAnimationActive={false} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Slide14 = () => (
   <div className="h-full w-full flex flex-col items-center justify-center bg-slate-900 text-white p-12 relative overflow-hidden text-center">
     <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgMGg2MHY2MEgweiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0wIDBMMjAgMjBNNjAgMEw0MCAyME0wIDYwTDIwIDQwTTYwIDYwTDQwIDQwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg==')]"></div>
@@ -641,5 +1202,5 @@ const Slide14 = () => (
 );
 
 export const slides = [
-  Slide1, Slide2, Slide3, Slide4, Slide5, Slide6, Slide7, Slide8, Slide9, Slide10, Slide11, Slide12, Slide13, Slide14
+  Slide1, Slide2, Slide3, Slide5, Slide6, SlideYieldLoss, Slide7, Slide8, SlidePowerConsumption, SlideChemicalConsumption, Slide9, Slide10, SlideOwnerDashboard, Slide11, Slide12, Slide13, Slide14
 ];
